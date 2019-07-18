@@ -23,9 +23,20 @@ type PluginProxy interface {
 	Proxy(ctx ContextProxy) (isContinue bool, e error)
 }
 ```
-其中，PluginFactory 为插件必须实现的工厂接口，用于给对应作用域创建插件实例，create方法返回一个PluginObj对象，PluginObj的成员表示插件需要执行的周期，nil值表示忽略该周期的执行
+### PluginFactory 
+PluginFactory 为插件必须实现的工厂接口，用于给对应作用域创建插件实例，create方法返回一个PluginObj对象，PluginObj的成员表示插件需要执行的周期，nil值表示忽略该周期的执行
+
+
+
+### Builder
+在插件的package中，必须实现一个 Builder的方法，方法签名如下
+```golang
+func Builder() goku_plugin.PluginFactory
+```
+改方法返回一个 PluginFactory的对象
+
 实现demo如下  
-customer-example.go
+>customer-example.go
 ```golang
 package main
 // 该插件为自定义示例插件
